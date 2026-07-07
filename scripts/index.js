@@ -9,8 +9,6 @@ const modalJob = editProfileModal.querySelector(
   ".popup__input_type_description",
 );
 
-console.log(profileTitle.textContent);
-
 function fillProfileForm() {
   modalName.value = profileTitle.textContent;
   modalJob.value = profileJob.textContent;
@@ -41,15 +39,10 @@ function handleProfileFormSubmit(evt) {
   let newNameValue = modalName.value;
   let newJobValue = modalJob.value;
 
-  // Selecciona los elementos donde se introducirán los valores de los campos
   profileJob.textContent = newJobValue;
   profileTitle.textContent = newNameValue;
-  // Inserta nuevos valores utilizando la propiedad textContent
-  // de los elementos seleccionados
 }
 
-// Conecta el controlador (handler) al formulario:
-// se observará el evento submit
 formElement.addEventListener("submit", handleProfileFormSubmit);
 
 const initialCards = [
