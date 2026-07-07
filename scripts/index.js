@@ -1,3 +1,19 @@
+const editProfileBttn = document.querySelector(".profile__edit-button");
+const editProfileModal = document.querySelector("#edit-popup");
+const closeProfileBttn = editProfileModal.querySelector(".popup__close");
+
+function openModal(modal) {
+  return modal.classList.add("popup_is-opened");
+}
+
+function closeModal(modal) {
+  return modal.classList.remove("popup_is-opened");
+}
+
+editProfileBttn.addEventListener("click", () => openModal(editProfileModal));
+
+closeProfileBttn.addEventListener("click", () => closeModal(editProfileModal));
+
 const initialCards = [
   {
     name: "Valle de Yosemite",
@@ -24,9 +40,3 @@ const initialCards = [
     link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_lago.jpg",
   },
 ];
-
-function display(obj) {
-  console.log(obj.name);
-}
-
-initialCards.forEach(display);
