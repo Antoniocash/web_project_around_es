@@ -96,7 +96,7 @@ function getCardElement(
 
 function renderCard(name, link, ctn) {
   const cardEl = getCardElement(name, link);
-  ctn.append(cardEl);
+  ctn.prepend(cardEl);
 }
 
 function fillProfileForm() {
