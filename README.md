@@ -11,6 +11,8 @@ El Documento consta de un Perfil de usuario para una página de registros de Via
 
 3. Botones de funcionalidad dentro da cada tarjeta que permite destacar algunas, así como eliminar la que el usuario desee.
 
+4. Validación de formularios en modales (Editar perfil y nuevos elementos Card)
+
 ---
 
 Front-end web development project designed to integrate skills in HTML, CSS, and JavaScript.
@@ -23,3 +25,5 @@ The page features a user profile section for a travel log. The main content cons
 2. Creating a new card using a location name and an image URL.
 
 3. Functional buttons within each card that allow the user to highlight specific cards or delete any card they choose.
+
+4. Form validation for modals (Edit profile and create new Card elements)
