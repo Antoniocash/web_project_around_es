@@ -1,4 +1,9 @@
-import { checkInputValidity, resetValidity } from "./validate.js";
+import {
+  checkInputValidity,
+  resetValidity,
+  toggleButtonState,
+  setEventListeners as setValidationListeners,
+} from "./validate.js";
 const editProfileBttn = document.querySelector(".profile__edit-button");
 const editProfileModal = document.querySelector("#edit-popup");
 const closeProfileBttn = editProfileModal.querySelector(".popup__close");
@@ -99,7 +104,6 @@ function getCardElement(
   }
 
   imgElement.addEventListener("click", openImgModal);
-  zoomModalCloseBtn.addEventListener("click", () => closeModal(zoomCardModal));
   cardDeleteBttn.addEventListener("click", deleteBttnHandler);
 
   return cardElement;
@@ -115,8 +119,17 @@ function fillProfileForm() {
   profileModalJob.value = profileJob.textContent;
 }
 
+/* Keydown function to close popups */
+function keydownModal(evt) {
+  const modal = document.querySelector(".popup_is-opened");
+  if (modal && evt.key === "Escape") {
+    closeModal(modal);
+  }
+}
+
 /* Modal (pop-ups) functions */
 function openModal(modal) {
+  document.addEventListener("keydown", keydownModal);
   return modal.classList.add("popup_is-opened");
 }
 
@@ -132,7 +145,7 @@ function closeModal(modal) {
       input.value = "";
     });
   }
-
+  document.removeEventListener("keydown", keydownModal);
   return modal.classList.remove("popup_is-opened");
 }
 
@@ -142,17 +155,6 @@ function handleOpenEditModal() {
   toggleButtonState(profileModalName, profileModalJob, profileSubmitButton);
   profileSubmitButton.disabled = true;
   profileSubmitButton.classList.add("popup__button_disabled");
-}
-
-/* Button toggle function */
-function toggleButtonState(firstInput, secondInput, button) {
-  if (firstInput.checkValidity() && secondInput.checkValidity()) {
-    button.disabled = false;
-    button.classList.remove("popup__button_disabled");
-  } else {
-    button.disabled = true;
-    button.classList.add("popup__button_disabled");
-  }
 }
 
 /* Edit Profile function */
@@ -167,8 +169,8 @@ function handleProfileFormSubmit(evt) {
   );
 
   if (profileModalName.checkValidity() && profileModalJob.checkValidity()) {
-    let newNameValue = profileModalName.value;
-    let newJobValue = profileModalJob.value;
+    const newNameValue = profileModalName.value;
+    const newJobValue = profileModalJob.value;
 
     profileJob.textContent = newJobValue;
     profileTitle.textContent = newNameValue;
@@ -211,30 +213,20 @@ function setEventListeners() {
 
   profileFormElement.addEventListener("submit", handleProfileFormSubmit);
 
-  newCardTitleInput.addEventListener("input", () =>
-    toggleButtonState(newCardTitleInput, newCardUrlInput, cardSubmitButton),
-  );
-  newCardUrlInput.addEventListener("input", () =>
-    toggleButtonState(newCardTitleInput, newCardUrlInput, cardSubmitButton),
-  );
-
-  profileModalName.addEventListener("input", () =>
-    toggleButtonState(profileModalName, profileModalJob, profileSubmitButton),
-  );
-
-  profileModalJob.addEventListener("input", () =>
-    toggleButtonState(profileModalName, profileModalJob, profileSubmitButton),
-  );
-
-  document.addEventListener("keydown", (evt) => {
-    const activeModal = document.querySelector(".popup_is-opened");
-    if (activeModal && evt.key === "Escape") {
-      closeModal(activeModal);
-    }
-  });
-
   cardFormElement.addEventListener("submit", handleCardFormSubmit);
 
+  setValidationListeners(
+    newCardTitleInput,
+    newCardTitleError,
+    newCardUrlInput,
+    newCardUrlError,
+    cardSubmitButton,
+    profileModalName,
+    profileNameError,
+    profileModalJob,
+    profileJobError,
+    profileSubmitButton,
+  );
   /* Modal closing function */
   popupModals.forEach((popup) => {
     popup.addEventListener("click", (evt) => {
