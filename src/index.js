@@ -1,9 +1,10 @@
 import {
   checkInputValidity,
-  resetValidity,
+  resetValidation,
   toggleButtonState,
   setEventListeners as setValidationListeners,
 } from "./validate.js";
+
 const editProfileBttn = document.querySelector(".profile__edit-button");
 const editProfileModal = document.querySelector("#edit-popup");
 const closeProfileBttn = editProfileModal.querySelector(".popup__close");
@@ -12,25 +13,12 @@ const profileJob = document.querySelector(".profile__description");
 const cardContainer = document.querySelector(".cards__list");
 const newCardBttn = document.querySelector(".profile__add-button");
 const newCardModal = document.querySelector("#new-card-popup");
-const newCardTitleInput = newCardModal.querySelector(
-  ".popup__input_type_card-name",
-);
 const newCardTitleError = document.querySelector("#input-name-error");
-const newCardUrlInput = newCardModal.querySelector(".popup__input_type_url");
 const newCardUrlError = document.querySelector("#input-link-error");
-const cardSubmitButton = document.querySelector("#card-submit-button");
+
 const closeNewCardBttn = newCardModal.querySelector(".popup__close");
-const profileModalName = editProfileModal.querySelector(
-  ".popup__input_type_name",
-);
 const profileNameError = editProfileModal.querySelector("#profile-name-error");
-const profileModalJob = editProfileModal.querySelector(
-  ".popup__input_type_description",
-);
 const profileJobError = editProfileModal.querySelector("#profile-job-error");
-const profileSubmitButton = editProfileModal.querySelector(
-  "#profile-submit-button",
-);
 const zoomCardModal = document.querySelector("#image-popup");
 const zoomModalCloseBtn = zoomCardModal.querySelector(".popup__close");
 const zoomModalImg = zoomCardModal.querySelector(".popup__image");
@@ -139,7 +127,7 @@ function closeModal(modal) {
     const inputs = modalForm.querySelectorAll(".popup__input");
     const errors = modalForm.querySelectorAll(".popup__error");
     if (inputs[1] && errors[1]) {
-      resetValidity(inputs[0], errors[0], inputs[1], errors[1]);
+      resetValidation(inputs[0], errors[0], inputs[1], errors[1]);
     }
     inputs.forEach((input) => {
       input.value = "";
