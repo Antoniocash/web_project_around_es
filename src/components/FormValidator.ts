@@ -1,6 +1,10 @@
 import { defaultFormConfig } from "../utils/constants.js"
 import type { FormConfig } from "../utils/constants.js";
 
+interface FormValues {
+    [key: string]: string
+}
+
 export class FormValidator {
     protected element!: HTMLFormElement;
     private inputList: NodeListOf<HTMLInputElement>;
@@ -10,7 +14,7 @@ export class FormValidator {
     private disableButton: string;
     private handleFormSubmit: (data: { [key: string]: string }) => void;
 
-    constructor({ data }: { data: FormConfig }, element: HTMLFormElement, handleFormSubmit: (data: { [key: string]: string }) => void) {
+    constructor(data: FormConfig, element: HTMLFormElement, handleFormSubmit: (data: { [key: string]: string }) => void) {
         this.element = element;
         this.inputList = this.element.querySelectorAll<HTMLInputElement>(data.inputElements);
         this.button = this.element.querySelector<HTMLButtonElement>(data.buttonElement)!;
@@ -18,7 +22,6 @@ export class FormValidator {
         this.inputError = data.inputErrorStyle;
         this.disableButton = data.disableBttnStyle;
         this.handleFormSubmit = handleFormSubmit;
-        this.setEventListeners();
     }
 
     private validateInputs(): boolean {
@@ -61,9 +64,18 @@ export class FormValidator {
         }
     }
 
+    private getInputValues(): FormValues {
+        const formValues: FormValues = {};
+        this.inputList.forEach((input) => {
+            formValues[input.name] = input.value
+        })
+
+        return formValues
+    }
+
     private handleSubmit = (evt: SubmitEvent): void => {
         evt.preventDefault();
-        this.handleFormSubmit()
+        this.handleFormSubmit(this.getInputValues());
     }
 
     private setEventListeners() {
@@ -71,4 +83,11 @@ export class FormValidator {
         this.element.addEventListener("input", this.handleInput)
     }
 
+    enableValidation() {
+        this.setEventListeners();
+    }
+
+    resetValidation() {
+        this.element.reset();
+    }
 }
