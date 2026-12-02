@@ -35,17 +35,14 @@ const profileSubmitButton = document.querySelector("#profile-submit-button");
 
 
 export interface FormConfig {
-
     inputElements: string,
     buttonElement: string,
     disableBttnStyle: string,
     inputErrorStyle: string,
     showErrorMssgStyle: string,
-
 }
 
 export const defaultFormConfig = {
-
     inputElements: ".popup__input",
     buttonElement: ".popup__button",
     disableBttnStyle: "popup__button_disabled",

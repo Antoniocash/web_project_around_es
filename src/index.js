@@ -1,3 +1,5 @@
+import { FormValidator } from "./components/FormValidator.js";
+import { defaultFormConfig } from "./utils/constants.js";
 import {
   checkInputValidity,
   resetValidation,
@@ -170,19 +172,15 @@ function handleProfileFormSubmit(evt) {
 function handleCardFormSubmit(evt) {
   evt.preventDefault();
 
-  checkInputValidity(
-    newCardTitleInput,
-    newCardTitleError,
-    newCardUrlInput,
-    newCardUrlError,
-  );
+/*
+  const profileForm = new FormValidator(
+    defaultFormConfig, 
+    profileFormElement,
+    () => {
 
-  if (newCardTitleInput.checkValidity() && newCardUrlInput.checkValidity()) {
-    renderCard(newCardTitleInput.value, newCardUrlInput.value, cardContainer);
-    closeModal(newCardModal);
-    newCardTitleInput.value = "";
-    newCardUrlInput.value = "";
-  }
+      closeModal(newCardModal);
+    }
+  )*/
 }
 
 /* Event Listeners */
