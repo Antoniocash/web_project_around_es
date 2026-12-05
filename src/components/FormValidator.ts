@@ -1,7 +1,7 @@
 import { defaultFormConfig } from "../utils/constants.js"
 import type { FormConfig } from "../utils/constants.js";
 
-interface FormValues {
+export interface FormValues {
     [key: string]: string
 }
 

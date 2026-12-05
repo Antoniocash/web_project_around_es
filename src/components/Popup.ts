@@ -1,5 +1,5 @@
 export class Popup {
-    private element!: HTMLElement;
+    protected element!: HTMLElement;
     private escHandler: (evt: KeyboardEvent) => void;
 
     constructor(selector: string) {

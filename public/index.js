@@ -47,70 +47,9 @@ const initialCards = [
         link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_lago.jpg",
     },
 ];
-/* Card Rendering */
-function getCardElement(name = "Sin título", link = "./images/placeholder.jpg") {
-    const cardElement = cardTemplate.content
-        .querySelector(".card")
-        .cloneNode(true);
-    const titleElement = cardElement.querySelector(".card__title");
-    titleElement.textContent = name;
-    const imgElement = cardElement.querySelector(".card__image");
-    imgElement.src = link;
-    imgElement.alt = name;
-    const cardLikeBttn = cardElement.querySelector(".card__like-button");
-    function likeBttnHandler() {
-        cardLikeBttn.classList.toggle("card__like-button_is-active");
-    }
-    cardLikeBttn.addEventListener("click", likeBttnHandler);
-    const cardDeleteBttn = cardElement.querySelector(".card__delete-button");
-    function deleteBttnHandler() {
-        cardElement.remove();
-    }
-    function openImgModal() {
-        openModal(zoomCardModal);
-        zoomModalImg.src = link;
-        zoomModalImg.alt = name;
-        zoomModalCaption.textContent = name;
-    }
-    imgElement.addEventListener("click", openImgModal);
-    cardDeleteBttn.addEventListener("click", deleteBttnHandler);
-    return cardElement;
-}
-function renderCard(name, link, ctn) {
-    const cardEl = getCardElement(name, link);
-    ctn.prepend(cardEl);
-}
-function fillProfileForm() {
-    profileModalName.value = profileTitle.textContent;
-    profileModalJob.value = profileJob.textContent;
-}
-/* Keydown function to close popups */
-function keydownModal(evt) {
-    const modal = document.querySelector(".popup_is-opened");
-    if (modal && evt.key === "Escape") {
-        closeModal(modal);
-    }
-}
-/* Modal (pop-ups) functions */
-function openModal(modal) {
-    document.addEventListener("keydown", keydownModal);
-    return modal.classList.add("popup_is-opened");
-}
-function closeModal(modal) {
-    const modalForm = modal.querySelector(".popup__form");
-    if (modalForm) {
-        const inputs = modalForm.querySelectorAll(".popup__input");
-        const errors = modalForm.querySelectorAll(".popup__error");
-        if (inputs[1] && errors[1]) {
-            resetValidation(inputs[0], errors[0], inputs[1], errors[1]);
-        }
-        inputs.forEach((input) => {
-            input.value = "";
-        });
-    }
-    document.removeEventListener("keydown", keydownModal);
-    return modal.classList.remove("popup_is-opened");
-}
+
+
+
 function handleOpenEditModal() {
     openModal(editProfileModal);
     fillProfileForm();
