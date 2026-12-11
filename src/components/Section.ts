@@ -1,12 +1,12 @@
 interface SectionData<T> {
     items: T[],
-    renderer: (item: T) => void,
+    renderer: (item: T) => HTMLElement,
 }
 
 export class Section<T> {
     private element!: HTMLElement;
     private items: T[];
-    private renderer: (item: T) => void;
+    private renderer: (item: T) => HTMLElement;
 
     constructor({ items, renderer }: SectionData<T>, selector: string) {
         this.items = items;
@@ -20,7 +20,8 @@ export class Section<T> {
 
     renderItems(): void {
         this.items.forEach((item) => {
-            this.renderer(item);
+            const card = this.renderer(item);
+            this.addItem(card);
         })
     }
 

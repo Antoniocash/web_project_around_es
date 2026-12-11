@@ -1,107 +1,68 @@
-import { checkInputValidity, resetValidation, toggleButtonState, setEventListeners as setValidationListeners, } from "./validate.js";
-const editProfileBttn = document.querySelector(".profile__edit-button");
-const editProfileModal = document.querySelector("#edit-popup");
-const closeProfileBttn = editProfileModal.querySelector(".popup__close");
-const profileTitle = document.querySelector(".profile__title");
-const profileJob = document.querySelector(".profile__description");
-const cardContainer = document.querySelector(".cards__list");
-const newCardBttn = document.querySelector(".profile__add-button");
-const newCardModal = document.querySelector("#new-card-popup");
-const newCardTitleError = document.querySelector("#input-name-error");
-const newCardUrlError = document.querySelector("#input-link-error");
-const closeNewCardBttn = newCardModal.querySelector(".popup__close");
-const profileNameError = editProfileModal.querySelector("#profile-name-error");
-const profileJobError = editProfileModal.querySelector("#profile-job-error");
-const zoomCardModal = document.querySelector("#image-popup");
-const zoomModalCloseBtn = zoomCardModal.querySelector(".popup__close");
-const zoomModalImg = zoomCardModal.querySelector(".popup__image");
-const zoomModalCaption = zoomCardModal.querySelector(".popup__caption");
-const cardFormElement = document.querySelector("#new-card-form");
-const profileFormElement = document.querySelector("#edit-profile-form");
-const cardTemplate = document.querySelector("#card-template");
-const popupModals = document.querySelectorAll(".popup");
-/* Sample Array */
-const initialCards = [
-    {
-        name: "Valle de Yosemite",
-        link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_yosemite.jpg",
-    },
-    {
-        name: "Lago Louise",
-        link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_lake-louise.jpg",
-    },
-    {
-        name: "Montañas Calvas",
-        link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_bald-mountains.jpg",
-    },
-    {
-        name: "Latemar",
-        link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_latemar.jpg",
-    },
-    {
-        name: "Parque Nacional de la Vanoise",
-        link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_vanoise.jpg",
-    },
-    {
-        name: "Lago di Braies",
-        link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_lago.jpg",
-    },
-];
-
-
-
-function handleOpenEditModal() {
-    openModal(editProfileModal);
-    fillProfileForm();
-    toggleButtonState(profileModalName, profileModalJob, profileSubmitButton);
-    profileSubmitButton.disabled = true;
-    profileSubmitButton.classList.add("popup__button_disabled");
+import { Section } from "./components/Section.js";
+import { UserInfo } from "./components/UserInfo.js";
+import { PopupWithForm } from "./components/PopupWithForm.js";
+import { PopupWithImage } from "./components/PopupWithImage.js";
+import { Card } from "./components/Card.js";
+import { initialCards, cardSectionSelector, defaultFormConfig, nameInputSelector, jobInputSelector, cardTemplateSelector, addCardBttnSelector, profileFormSelector, newCardPopupSelector, cardFormSelector, editProfileBttnSelector, profileTitleSelector, profileJobSelector, editProfilePopupSelector, popupWithImageSelector } from "./utils/constants.js";
+import { FormValidator } from "./components/FormValidator.js";
+const editProfileBttn = document.querySelector(editProfileBttnSelector);
+const cardFormElement = document.querySelector(cardFormSelector);
+const profileFormElement = document.querySelector(profileFormSelector);
+const newCardBttn = document.querySelector(addCardBttnSelector);
+const nameInput = document.querySelector(nameInputSelector);
+const jobInput = document.querySelector(jobInputSelector);
+//////////////* Section *//////////////
+function renderer(data) {
+    const newCardInstance = new Card(data, cardTemplateSelector, () => handleCardClick(data));
+    const newCard = newCardInstance.getView();
+    return newCard;
 }
-/* Edit Profile function */
-function handleProfileFormSubmit(evt) {
-    evt.preventDefault();
-    checkInputValidity(profileModalName, profileNameError, profileModalJob, profileJobError);
-    if (profileModalName.checkValidity() && profileModalJob.checkValidity()) {
-        const newNameValue = profileModalName.value;
-        const newJobValue = profileModalJob.value;
-        profileJob.textContent = newJobValue;
-        profileTitle.textContent = newNameValue;
-        closeModal(editProfileModal);
-    }
+const newSectionInstance = new Section({ items: initialCards, renderer: renderer }, cardSectionSelector);
+newSectionInstance.renderItems();
+//////////////* Popups *//////////////
+//Profile Form Popup
+/* Edit Profile handler */
+const editProfilePopup = new PopupWithForm(editProfilePopupSelector, (data) => handleProfileFormSubmit(data));
+function handleOpenEditProfile() {
+    editProfilePopup.open();
+    const newInfo = userInfo.getUserInfo();
+    nameInput.value = newInfo.name;
+    jobInput.value = newInfo.job;
 }
-/* New card submission function */
-function handleCardFormSubmit(evt) {
-    evt.preventDefault();
-    checkInputValidity(newCardTitleInput, newCardTitleError, newCardUrlInput, newCardUrlError);
-    if (newCardTitleInput.checkValidity() && newCardUrlInput.checkValidity()) {
-        renderCard(newCardTitleInput.value, newCardUrlInput.value, cardContainer);
-        closeModal(newCardModal);
-        newCardTitleInput.value = "";
-        newCardUrlInput.value = "";
-    }
+/* Profile Form Submission*/
+const userInfo = new UserInfo({ name: profileTitleSelector, job: profileJobSelector });
+function handleProfileFormSubmit(data) {
+    const newData = { name: data.name, job: data.description };
+    userInfo.setUserInfo(newData);
+    editProfilePopup.close();
 }
-/* Event Listeners */
-function setEventListeners() {
-    editProfileBttn.addEventListener("click", () => handleOpenEditModal());
-    closeProfileBttn.addEventListener("click", () => closeModal(editProfileModal));
-    newCardBttn.addEventListener("click", () => openModal(newCardModal));
-    closeNewCardBttn.addEventListener("click", () => closeModal(newCardModal));
-    zoomModalCloseBtn.addEventListener("click", () => closeModal(zoomCardModal));
-    profileFormElement.addEventListener("submit", handleProfileFormSubmit);
-    cardFormElement.addEventListener("submit", handleCardFormSubmit);
-    setValidationListeners(newCardTitleInput, newCardTitleError, newCardUrlInput, newCardUrlError, cardSubmitButton, profileModalName, profileNameError, profileModalJob, profileJobError, profileSubmitButton);
-    /* Modal closing function */
-    popupModals.forEach((popup) => {
-        popup.addEventListener("click", (evt) => {
-            if (evt.target === popup) {
-                closeModal(popup);
-            }
-        });
-    });
+//Image Popup
+const cardPopup = new PopupWithImage(popupWithImageSelector);
+//Card From Popup
+/* New Card Creation */
+function handleCardClick(data) {
+    cardPopup.renderPopup(data.name, data.link);
 }
-setEventListeners();
-initialCards.forEach((card) => {
-    renderCard(card.name, card.link, cardContainer);
-});
-console.log(profileModalName, profileModalJob, profileNameError, profileJobError);
+function handleCardFormSubmit(data) {
+    const newCardData = { name: data["place-name"], link: data.link };
+    console.log(newCardData);
+    const newCard = renderer(newCardData);
+    newSectionInstance.addItem(newCard);
+    cardFormPopup.close();
+}
+const cardFormPopup = new PopupWithForm(newCardPopupSelector, (data) => handleCardFormSubmit(data));
+function handleOpenNewCardPopup() {
+    cardFormPopup.open();
+}
+/* Form Validations*/
+const profileFormValidation = new FormValidator(defaultFormConfig, profileFormElement, (data) => handleProfileFormSubmit(data));
+const cardFormValidation = new FormValidator(defaultFormConfig, cardFormElement, (data) => handleCardFormSubmit(data));
+profileFormValidation.enableValidation();
+cardFormValidation.enableValidation();
+/////////////* Event Listeners *///////////
+editProfileBttn.addEventListener("click", () => handleOpenEditProfile());
+newCardBttn.addEventListener("click", () => handleOpenNewCardPopup());
+cardFormPopup.setEventListeners();
+cardPopup.setEventListeners();
+editProfilePopup.setEventListeners();
 //# sourceMappingURL=index.js.map

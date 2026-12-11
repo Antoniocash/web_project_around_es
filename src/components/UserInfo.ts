@@ -3,7 +3,7 @@ type UserInfoSelector = {
     job: string
 }
 
-type UserInfoValues = {
+export type UserInfoValues = {
     name: string,
     job: string
 }

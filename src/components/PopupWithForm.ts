@@ -1,5 +1,5 @@
-import { Popup } from "./Popup";
-import type { FormValues } from "./FormValidator";
+import { Popup } from "./Popup.js";
+import type { FormValues } from "./FormValidator.js";
 
 type SubmitForm = (data: FormValues) => void;
 
@@ -11,22 +11,8 @@ export class PopupWithForm extends Popup {
         this.submit = submit;
     }
 
-    private getInputValues(): FormValues {
-        const inputs = this.element.querySelectorAll(".popup__input") as NodeListOf<HTMLInputElement>
-        const inputValues: FormValues = {};
-        inputs.forEach((input) => {
-            inputValues[input.name] = input.value
-        })
-        return inputValues;
-    }
-
     setEventListeners(): void {
         super.setEventListeners();
-        this.element.addEventListener("submit", (evt: SubmitEvent) => {
-            evt.preventDefault();
-            const values = this.getInputValues()
-            this.submit(values);
-        })
     }
 
     close(): void {

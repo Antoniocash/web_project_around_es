@@ -1,4 +1,4 @@
-interface CardData {
+export interface CardData {
     name: string,
     link: string,
 }
