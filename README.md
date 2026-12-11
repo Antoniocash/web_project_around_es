@@ -1,4 +1,5 @@
 # Tripleten web_project_around_es
+ESPAÑOL
 
 Proyecto de Desarrollo Web Fullstack que busca integrar conocimientos sobre HTML, CSS y Javascript.
 Este proyecto está enfocado en demostrar las competencias y conocimientos necesarios para una manipulación del DOM a través de Javascript.
@@ -15,16 +16,10 @@ El Documento consta de un Perfil de usuario para una página de registros de Via
 
 ACTUALIZACION //// 11 - 05 - 2026
 
-Este proyecto ha sido retomado y re-factorizado como parte de un módulo más avanzado de Desarrollo Web Fullstack que busca integrar principios de la Programación Orientada a Objetos usando Typescript a un código realizado con Javascript Vanilla.
+Este proyecto ha sido retomado y re-factorizado como parte de un módulo más avanzado de Desarrollo Web Fullstack que busca integrar principios de la Programación Orientada a Objetos usando Typescript a un código realizado con Javascript vanilla.
 
-A continuación se presenta una lista donde se revisan algunos de los cambios principales hechos al proyecto:
-
-1. Se creó una nueva estructura de directorios a corde a los principios 
-
-2. 
-
-3. 
 ---
+ENGLISH
 
 Front-end web development project designed to integrate skills in HTML, CSS, and JavaScript.
 This project focuses on demonstrating the competencies and knowledge required for DOM manipulation using JavaScript.
@@ -38,3 +33,7 @@ The page features a user profile section for a travel log. The main content cons
 3. Functional buttons within each card that allow the user to highlight specific cards or delete any card they choose.
 
 4. Form validation for modals (Edit profile and create new Card elements)
+
+UPDATE ///// 11 - 05 - 2026
+
+This proyect has been refactored as a follow-up project in Fullstack Web Development looking to integrate principles of Object-Oriented Programming, using Typescript to re-work Javascript vanilla code.
