@@ -5,6 +5,7 @@
      "rootDir": "./src",
      "outDir": "./public",
 
+
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
     "module": "es2015",
@@ -17,8 +18,8 @@
 
     // Other Outputs
     "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    "declaration": false,
+    "declarationMap": false,
     "allowJs": true,
 
     // Stricter Typechecking Options

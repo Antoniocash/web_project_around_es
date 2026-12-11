@@ -1,1 +1,0 @@
-{"version":3,"file":"Popup.d.ts","sourceRoot":"","sources":["../../src/components/Popup.ts"],"names":[],"mappings":"AAAA,qBAAa,KAAK;IACd,SAAS,CAAC,OAAO,EAAG,WAAW,CAAC;IAChC,OAAO,CAAC,UAAU,CAA+B;IAEjD,YAAY,QAAQ,EAAE,MAAM,EAK3B;IAED,IAAI,IAAI,IAAI,CAGX;IAED,KAAK,IAAI,IAAI,CAGZ;IAED,OAAO,CAAC,cAAc;IAMtB,OAAO,CAAC,kBAAkB;IAM1B,iBAAiB,SAIhB;CACJ"}
